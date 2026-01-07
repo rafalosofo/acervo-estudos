@@ -1,0 +1,225 @@
+/* RESET BÁSICO */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f0f2f5; /* Fundo ligeiramente mais claro */
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 900px; /* Largura um pouco menor para focar a atenção */
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* CABEÇALHO */
+header {
+    background-color: #2c3e50;
+    color: #fff;
+    padding: 40px 0;
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 4px solid #3498db;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 5px;
+    font-weight: 900;
+}
+
+/* CARTÃO DE PRODUTO DESTAQUE */
+.highlight-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1); /* Sombra mais pronunciada */
+    margin-bottom: 40px;
+    border: 1px solid #e1e1e1;
+}
+
+.product-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.product-info {
+    padding: 30px;
+    text-align: center;
+    position: relative;
+}
+
+/* Tag de Oferta */
+.tag-oferta {
+    background-color: #e74c3c; /* Vermelho urgente */
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.product-info h2 {
+    font-size: 1.8rem;
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+/* DESCRIÇÃO (Corrigido o problema de corte) */
+.desc {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 15px;
+    /* height e overflow removidos para o texto fluir */
+}
+
+.disclaimer {
+    font-size: 0.75rem;
+    color: #888;
+    margin-bottom: 25px;
+    font-style: italic;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+}
+
+/* PREÇOS */
+.price-container {
+    margin-bottom: 20px;
+}
+
+.price-old {
+    font-size: 1.1rem;
+    color: #999;
+    text-decoration: line-through; /* Riscado */
+    margin-bottom: 5px;
+}
+
+.price-new {
+    font-size: 2.5rem; /* Bem grande */
+    font-weight: 900;
+    color: #27ae60; /* Verde de sucesso */
+    line-height: 1;
+}
+
+/* CONTADOR DE URGÊNCIA */
+.countdown-box {
+    background-color: #fff4f4;
+    border: 2px solid #e74c3c;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    color: #c0392b;
+}
+
+.countdown-box p {
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+#timer {
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+/* BOTÃO DE COMPRA */
+.btn-buy {
+    display: block; /* Botão ocupa toda a largura */
+    width: 100%;
+    background-color: #3498db;
+    color: #fff;
+    padding: 18px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    transition: background 0.3s, transform 0.2s;
+    box-shadow: 0 4px 6px rgba(52, 152, 219, 0.3);
+}
+
+.btn-buy:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+}
+
+/* Animação de Pulso no Botão */
+.pulse-animation {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(52, 152, 219, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(52, 152, 219, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(52, 152, 219, 0); }
+}
+
+.secure-checkout {
+    margin-top: 10px;
+    color: #777;
+}
+
+/* SEÇÃO DE DEPOIMENTOS */
+.testimonials {
+    background-color: #fff;
+    padding: 60px 0;
+    text-align: center;
+    border-top: 1px solid #e1e1e1;
+}
+
+.testimonials h2 {
+    margin-bottom: 40px;
+    color: #2c3e50;
+}
+
+.testimonial-grid {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap; /* Para quebrar linha em telas menores */
+}
+
+.testimonial-card {
+    background: #f9f9f9;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    flex: 1 1 250px; /* Flexível, com largura base de 250px */
+    max-width: 350px;
+    text-align: left;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.comment {
+    font-style: italic;
+    color: #555;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+.author p {
+    font-size: 0.9rem;
+    color: #333;
+}
+
+/* RODAPÉ */
+footer {
+    text-align: center;
+    padding: 30px 0;
+    color: #888;
+    background-color: #2c3e50;
+    color: #bdc3c7;
+    font-size: 0.85rem;
+}

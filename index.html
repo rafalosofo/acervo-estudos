@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PsicoTests | Acervo Técnico para Estudo</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+        <style>
+        /* Fundo escuro que cobre tudo */
+        #exit-popup {
+            display: none; /* Começa escondido OBRIGATORIAMENTE */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 99999; /* Garante que fique na frente de tudo */
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* A caixa branca */
+        .popup-content {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+            border-top: 6px solid #e74c3c;
+            animation: surgimento 0.5s ease-out;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+        @keyframes surgimento {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Botão X de fechar */
+        .close-popup {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #aaa;
+            cursor: pointer;
+        }
+
+        .popup-header h3 {
+            color: #c0392b;
+            font-size: 1.8rem;
+            margin: 0 0 15px 0;
+        }
+
+        .popup-body p {
+            font-size: 1rem;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        /* Botão Verde */
+        .btn-popup {
+            display: block;
+            background-color: #27ae60;
+            color: white;
+            padding: 15px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            margin-top: 20px;
+            text-transform: uppercase;
+        }
+
+        .btn-popup:hover { background-color: #219150; }
+
+        .btn-close-text {
+            background: none;
+            border: none;
+            color: #777;
+            text-decoration: underline;
+            margin-top: 15px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        /* LISTA DE CONTEÚDO */
+.content-list {
+    background-color: #fff;
+    padding: 60px 0;
+    border-top: 1px solid #e1e1e1;
+}
+
+.content-list h2 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-size: 2rem;
+}
+
+.content-list .subtitle {
+    text-align: center;
+    color: #555;
+    margin-bottom: 40px;
+    font-size: 1.1rem;
+}
+
+.list-container ul {
+    list-style: none; /* Remove as bolinhas padrão */
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* DUAS COLUNAS */
+    gap: 15px 30px; /* Espaço entre itens */
+}
+
+/* Em telas pequenas (celular), volta para 1 coluna */
+@media (max-width: 768px) {
+    .list-container ul {
+        grid-template-columns: 1fr;
+    }
+}
+
+.list-container li {
+    background-color: #f8f9fa;
+    padding: 10px 15px;
+    border-radius: 6px;
+    border-left: 4px solid #3498db; /* Detalhe azul na esquerda */
+    font-size: 0.9rem;
+    color: #444;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.list-container li strong {
+    color: #2c3e50;
+}
+
+.note-list {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 0.85rem;
+    color: #888;
+    font-style: italic;
+}
+        </style>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <h1>PsicoTests</h1>
+            <p>Materiais de referência para estudo e pesquisa em psicometria</p>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <div class="product-card highlight-card">
+            <div class="product-image">
+                <img src="https://via.placeholder.com/600x300?text=Capa+do+Acervo+T%C3%A9cnico" alt="Capa do Acervo Técnico">
+            </div>
+            <div class="product-info">
+                <span class="tag-oferta">OFERTA RELÂMPAGO</span>
+                <h2>Acervo Técnico: Atenção Concentrada (Material de Estudo)</h2>
+                
+                <p class="desc">
+                    Compilado digital completo destinado a estudantes, pesquisadores e acadêmicos que desejam analisar a fundo a estrutura, fundamentação teórica e histórico deste instrumento psicométrico. Ideal para fins didáticos, elaboração de trabalhos de conclusão de curso (TCC) e compreensão da lógica de avaliação psicológica.
+                </p>
+                
+                <p class="disclaimer">
+                    *Este material é disponibilizado estritamente para consulta bibliográfica e fins educativos. Não comercializamos o instrumento físico oficial. Não recomendamos o uso para diagnóstico sem a devida certificação profissional e posse dos originais da editora.
+                </p>
+
+                <div class="price-container">
+                    <p class="price-old">De R$ 120,00</p>
+                    <p class="price-new">Por R$ 69,99</p>
+                </div>
+
+                <div class="countdown-box">
+                    <p>Essa oferta expira em:</p>
+                    <div id="timer">10:00</div>
+                </div>
+                
+               <a href="https://pay.hotmart.com/T103719109Y?bid=1767786689650" class="btn-buy pulse-animation" target="_blank">GARANTIR ACESSO AGORA</a>
+
+<a href="https://drive.google.com/drive/folders/1mTy-fsN4lGZuq34k6laPJe7VQf9FCPVs?usp=sharing" class="btn-preview" target="_blank">
+    📂 Ver Amostra do Material (Prévia)
+</a>
+
+<p class="secure-checkout"><small>🔒 Pagamento 100% Seguro</small></p>
+            </div>
+        </div>
+
+    </main>
+<section class="content-list">
+        <div class="container">
+            <h2>O Que Você Vai Receber?</h2>
+            <p class="subtitle">Acesso imediato a <strong>34 Pastas Organizadas</strong> contendo centenas de arquivos para estudo e pesquisa bibliográfica.</p>
+            
+            <div class="list-container">
+                <ul>
+                    <li>📂 <strong>ABLA-R</strong> - Assessment of Basic Learning Abilities</li>
+                    <li>📂 <strong>ABLLS-R</strong> - Avaliação de Desempenhos das Atividades Visuais</li>
+                    <li>📂 <strong>ADIR</strong> - Autism Diagnostic Interview</li>
+                    <li>📂 <strong>ADL 2</strong> - Avaliação do Desenvolvimento da Linguagem 2</li>
+                    <li>📂 <strong>ADOS</strong> - Escala de Observação para o Diagnóstico do Autismo-2</li>
+                    <li>📂 <strong>ADT</strong> - Inventário de Administração do Tempo</li>
+                    <li>📂 <strong>AFLS</strong> - Avaliação de Habilidades de Vida Funcionais</li>
+                    <li>📂 <strong>BARKLEY</strong> - Teste de Apoio Diagnóstico TDAH Dr. Russel Barkley</li>
+                    <li>📂 <strong>BARTHEL</strong> - Escala de Barthel</li>
+                    <li>📂 <strong>BAYLEY</strong> - Base Teórica e Estrutura da Escala Bayley</li>
+                    <li>📂 <strong>BENDER</strong> - Teste Gestáltico Visomotor de Bender</li>
+                    <li>📂 <strong>BENTON</strong> - Teste de Retenção Visual de Benton</li>
+                    <li>📂 <strong>BPA</strong> - Bateria Psicológica para Avaliação da Atenção</li>
+                    <li>📂 <strong>COLUMBIA 3</strong> - Escala de Maturidade Mental</li>
+                    <li>📂 <strong>CONFIAS</strong> - Consciência Fonológica Instrumento de Avaliação Sequencial</li>
+                    <li>📂 <strong>DENVER II</strong> - Teste de Triagem de Desenvolvimento de Denver II</li>
+                    <li>📂 <strong>E_TDAH</strong> - Protocolo de Correção e Análise (Escola)</li>
+                    <li>📂 <strong>PEP-R</strong> - Perfil Psico Educativo - 3 Ed.</li>
+                    <li>📂 <strong>PORTAGE</strong> - Guia Portage de Educação Pré-Escolar</li>
+                    <li>📂 <strong>PROLEC</strong> - Provas de Avaliação dos Processos de Leitura</li>
+                    <li>📂 <strong>PROMAT</strong> - Roteiro de Sondagem de Habilidades Matemáticas</li>
+                    <li>📂 <strong>PROTEA-R</strong> - Protocolo de Avaliação Comportamental (TEA)</li>
+                    <li>📂 <strong>RAVEN</strong> - Matrizes Progressivas de Raven</li>
+                    <li>📂 <strong>SNAP IV</strong> - Questionário de Rastreio TDAH</li>
+                    <li>📂 <strong>SOCIALLY SAVVY</strong> - Avaliação de Habilidades Sociais</li>
+                    <li>📂 <strong>SON-R</strong> - Teste Não Verbal de Inteligência</li>
+                    <li>📂 <strong>TAC</strong> - Teste de Atenção por Cancelamento</li>
+                    <li>📂 <strong>TDE II</strong> - Teste de Desempenho Escolar</li>
+                    <li>📂 <strong>TOKEN</strong> - Avaliação de Compreensão Verbal</li>
+                    <li>📂 <strong>TRILHAS</strong> - Teste de Trilhas</li>
+                    <li>📂 <strong>VB-MAPP</strong> - Avaliação de Marcadores de Comportamento Verbal</li>
+                    <li>📂 <strong>WAIS III</strong> - Escala de Inteligência de Wechsler para Adultos III</li>
+                    <li>📂 <strong>WASI</strong> - Escala Wechsler Abreviada de Inteligência</li>
+                    <li>📂 <strong>WISK IV</strong> - Escala Wechsler de Inteligência para Crianças – 4ª Ed.</li>
+                </ul>
+            </div>
+            
+            <p class="note-list">*Todos os arquivos são digitais e organizados para fácil consulta.</p>
+        </div>
+    </section>
+    <section class="testimonials">
+        <div class="container">
+            <h2>O que dizem quem já estudou conosco</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="comment">"Excelente material! Me ajudou muito a entender a estrutura do teste para meu TCC. Muito bem organizado e fácil de consultar."</p>
+                    <div class="author">
+                        <p><strong>- Ana P.</strong>, Estudante de Psicologia</p>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="comment">"O acervo é fantástico para quem faz pesquisa. Acesso rápido aos manuais para fins de estudo comparativo. Recomendo!"</p>
+                    <div class="author">
+                        <p><strong>- Carlos M.</strong>, Pesquisador</p>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="comment">"A melhor forma de conhecer os instrumentos a fundo para fins didáticos sem precisar investir no kit físico. Ótimo custo-benefício."</p>
+                    <div class="author">
+                        <p><strong>- Mariana S.</strong>, Pós-graduanda</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 PsicoTests. Material para fins exclusivos de estudo e pesquisa.</p>
+    </footer>
+<div id="exit-popup" class="popup-overlay">
+        <div class="popup-content">
+            <span class="close-popup">&times;</span>
+            <div class="popup-header">
+                <h3>ESPERE! ✋</h3>
+            </div>
+            <div class="popup-body">
+              <p>Você vai mesmo perder essa chance?</p>
+              <a href="https://rafalosofo.hotmart.host/material-de-apoio-de-pesquisa-09943ab6-d296-484c-bfbd-bdb8fd88992a" class="btn-popup" target="_blank">NÃO! QUERO GARANTIR MEU ACESSO</a>
+    
+             <button class="btn-close-text">Não tenho interesse em estudar agora</button>
+            </div>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+
+</body>
+</html>
